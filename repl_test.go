@@ -1,6 +1,9 @@
 package main
 
-import ("testing")
+import (
+	"testing"
+	"strings"
+)
 
 func TestCleanInput(t *testing.T){
 type test struct {
@@ -24,6 +27,35 @@ type test struct {
 				t.Errorf("Split property mismatch. Expected %v Recieved %v", expectedWord, actual)
 			}
 		}
+	}
+}
+
+func TestHelpExecute(t *testing.T) {
+	r := NewRepl();
+	cmd := HelpCommand{}
+
+	output, err := cmd.Execute(r)
+	if err != nil {
+		t.Fatalf("unexpected err: %v", err)
+
+	}
+	if !strings.Contains(output, "help") {
+		t.Fatalf("expected help in output, got %q", output)
+	}
+
+}
+
+func TestExitExecute(t *testing.T) {
+	r := NewRepl();
+	cmd := HelpCommand{}
+
+	output, err := cmd.Execute(r)
+	if err != nil {
+		t.Fatalf("unexpected err: %v", err)
+
+	}
+	if !strings.Contains(output, "exit") {
+		t.Fatalf("expected exit in output, got %q", output)
 	}
 
 }
