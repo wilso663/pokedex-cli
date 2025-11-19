@@ -36,14 +36,33 @@ type MapForwardCommand struct {}
 func (MapForwardCommand) Name() string { return "map" }
 func (MapForwardCommand) Description() string { return "Displays the next 20 locations" }
 func (MapForwardCommand) Execute(r *Repl) (string, error) {
-
-	return "", nil
+	resp, err := r.client.FetchLocations(r.client.NextURL)
+	if err != nil {
+		return "" , err
+	}
+	var b strings.Builder
+	for _, item := range resp.Results {
+		fmt.Fprintf(&b, "%s\n", item.Name);
+	}
+	return b.String(), nil
+	
 }
 
 type MapBackCommand struct {}
 func (MapBackCommand) Name() string { return "mapb" }
 func (MapBackCommand) Description() string { return "Displays the previous 20 locations" }
 func (MapBackCommand) Execute(r *Repl) (string, error) {
-	
-	return "", nil
+	if r.client.PrevURL == "" {
+		return "You're on the first page\n", nil
+	}
+	resp, err := r.client.FetchLocations(r.client.PrevURL)
+	if err != nil {
+		return "", err
+	}
+	var b strings.Builder
+	for _, item := range resp.Results {
+		fmt.Fprintf(&b, "%s\n", item.Name);
+	}
+
+	return b.String(), nil
 }

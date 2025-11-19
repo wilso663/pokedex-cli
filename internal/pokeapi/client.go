@@ -9,8 +9,7 @@ import (
 type Client struct {
 	httpClient	*http.Client
 	baseURL			string
-	Cache				*Cache
-
+	Cache				Cacher
 	NextURL			string
 	PrevURL			string
 }
