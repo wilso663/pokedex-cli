@@ -1,4 +1,4 @@
-package main
+package repl
 
 import (
 	"testing"
@@ -16,7 +16,7 @@ type test struct {
 		expected: []string {"hello", "world"},
 	}}
 	for _, c := range cases {
-		actual := cleanInput(c.input)
+		actual := CleanInput(c.input)
 		if len(c.expected) != len(actual) {
 			t.Errorf("Input string not splitting properly. Expected %v Received %v", c.expected, actual)
 		}
