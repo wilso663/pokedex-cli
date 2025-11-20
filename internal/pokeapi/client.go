@@ -80,7 +80,7 @@ func (c *Client) FetchLocation(url string) (*SpecificLocationAreaResponse, error
 
 	data, err := c.get(url)
 	if err != nil {
-		return nil, err
+		return nil, errors.New("invalid explore location given")
 	}
 	var parsed SpecificLocationAreaResponse
 
