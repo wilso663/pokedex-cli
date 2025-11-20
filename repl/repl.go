@@ -9,18 +9,19 @@ import (
 )
 
 type Repl struct {
-	commands map[string]cliCommand
+	commands map[string]Command
 	client *pokeapi.Client
 }
 
 func NewRepl()*Repl {
 
 	r := &Repl {
-		commands: make(map[string]cliCommand),
+		commands: make(map[string]Command),
 		client: pokeapi.NewClient(),
 	}
 	r.commands["map"] = MapForwardCommand{}
 	r.commands["mapb"] = MapBackCommand{}
+	r.commands["explore"] = ExploreArgCommand{}
 	r.commands["help"] = HelpCommand {}
 	r.commands["exit"] = ExitCommand {}
 	return r
@@ -46,12 +47,26 @@ func CleanInput(text string) []string {
 // 	return nil
 // }
 
-func HandleCommand(r *Repl, cleaned_input string) (string, error) {
-	cmd, ok := r.commands[cleaned_input]
+func HandleCommand(r *Repl, cleaned_inputs []string) (string, error) {
+	
+	if len(cleaned_inputs) == 0 {
+		return "", fmt.Errorf("command empty")
+	}
+	name := cleaned_inputs[0]
+	args := cleaned_inputs[1:]
+
+	rawCmd, ok := r.commands[name]
 	if !ok {
-		println("Unknown command", cleaned_input)
-	} 
-	return cmd.Execute(r)
+		return "", fmt.Errorf("unknown command: %s", name)
+	}
+
+	if cmd, ok := rawCmd.(ArgCommand); ok {
+		return cmd.ExecuteArgs(r, args)
+	}
+	if cmd, ok := rawCmd.(cliCommand); ok {
+		return cmd.Execute(r)
+	}
+	return "", fmt.Errorf("command %s does not implement a known command interface", name)
 }
 
 func (r *Repl) Run() {
@@ -67,9 +82,9 @@ func (r *Repl) Run() {
 			fmt.Fprintln(os.Stderr, "Error reading input: ", err)
 		}
 		//eval
-		input := CleanInput(line)
+		inputs := CleanInput(line)
 		//print
-	  if val, err := HandleCommand(r, input[0]); err != nil {
+	  if val, err := HandleCommand(r, inputs); err != nil {
 			fmt.Fprintln(os.Stderr, "Error reading command: ", err)
 		} else {
 			fmt.Printf("%s", val);

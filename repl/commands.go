@@ -5,10 +5,19 @@ import ("fmt"
 				"os"
 			)
 
-type cliCommand interface {
+type Command interface {
 	Name() string
 	Description() string
+}
+
+type cliCommand interface {
+	Command
 	Execute(*Repl) (string, error)
+}
+
+type ArgCommand interface {
+	Command
+	ExecuteArgs(*Repl, []string) (string, error)
 }
 
 type HelpCommand struct {}
@@ -22,6 +31,7 @@ func (HelpCommand) Execute(r *Repl) (string, error) {
 	}
 	return b.String(), nil
 }
+
 
 type ExitCommand struct {}
 func (ExitCommand) Name() string { return "exit" }
@@ -64,5 +74,23 @@ func (MapBackCommand) Execute(r *Repl) (string, error) {
 		fmt.Fprintf(&b, "%s\n", item.Name);
 	}
 
+	return b.String(), nil
+}
+
+type ExploreArgCommand struct {}
+func (ExploreArgCommand) Name() string { return "explore" }
+func (ExploreArgCommand) Description() string { return "Shows the pokemon in an area you've mapped. example use: explore pastora-city-area"}
+func (ExploreArgCommand) ExecuteArgs(r *Repl, args []string) (string, error) {
+	locationURL := r.client.GetBaseURL() + args[0]
+	resp, err := r.client.FetchLocation(locationURL)
+	if err != nil {
+		return "", err
+	}
+	var b strings.Builder
+	fmt.Fprintf(&b, "Exploring %s\n", args[0]);
+	fmt.Fprintf(&b, "Found Pokemon:\n");
+	for _, encounter := range resp.PokemonEncounters {
+			fmt.Fprintf(&b, " - %s\n", encounter.Pokemon.Name);
+	}
 	return b.String(), nil
 }

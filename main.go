@@ -2,12 +2,17 @@ package main
 
 import (
 	"github.com/wilso663/pokedex-cli/repl"
+	// "net/http"
+	// "log"
+	//"fmt"
+	// "io"
 )
 
 func main() {
 	var repl = repl.NewRepl();
 	repl.Run();
-	// res, err := http.Get("https://pokeapi.co/api/v2/location-area/")
+
+	// res, err := http.Get("https://pokeapi.co/api/v2/location-area/canalave-city-area")
 	// if err != nil {
 	// 	log.Fatal(err)
 	// }
