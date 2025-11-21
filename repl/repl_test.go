@@ -59,3 +59,5 @@ func TestExitExecute(t *testing.T) {
 	}
 
 }
+
+//TODO finish the rest of the command tests. Too tired
