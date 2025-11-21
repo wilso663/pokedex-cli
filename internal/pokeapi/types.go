@@ -56,37 +56,6 @@ type SpecificLocationAreaResponse struct {
 	PokemonEncounters 	 []PokemonEncounter			`json:"pokemon_encounters"`
 }
 
-// type SpecificLocationAreaResponse struct {
-// 	EncounterMethodRates []EncounterMethodRate	`json:"encounter_method"`
-// 	GameIndex 					 int 										`json:"game_index"`
-// 	ID        					 int 										`json:"id"`
-// 	Location						 NamedAPIResponse			  `json:"location"`
-// 	Name  							 string								  `json:"name"`
-// 	Names 							 []LocalizedName 				`json:"names"`
-// 	PokemonEncounters []struct {
-// 		Pokemon struct {
-// 			Name string `json:"name"`
-// 			URL  string `json:"url"`
-// 		} `json:"pokemon"`
-// 		VersionDetails []struct {
-// 			EncounterDetails []struct {
-// 				Chance          int   `json:"chance"`
-// 				ConditionValues []any `json:"condition_values,omitempty"`
-// 				MaxLevel        int   `json:"max_level"`
-// 				Method          struct {
-// 					Name string `json:"name"`
-// 					URL  string `json:"url"`
-// 				} `json:"method"`
-// 				MinLevel int `json:"min_level"`
-// 			} `json:"encounter_details"`
-// 			MaxChance int `json:"max_chance"`
-// 			Version   struct {
-// 				Name string `json:"name"`
-// 				URL  string `json:"url"`
-// 			} `json:"version"`
-// 		} `json:"version_details"`
-// 	} `json:"pokemon_encounters"`
-// }
 type Abilities struct {
 	IsHidden bool `json:"is_hidden"`
 	Slot     int  `json:"slot"`
@@ -116,8 +85,6 @@ type VersionGroupDetails struct {
 	MoveLearnMethod 	NamedAPIResponse `json:"move_learn_method"`
 	Order							int		`json:"order"`
 }
-
-
 
 type Sprites struct {
 	BackDefault      string `json:"back_default"`
@@ -158,7 +125,7 @@ type HomeSprite struct {
 type OtherSprite struct {
 	DreamWorld struct {
 				FrontDefault string `json:"front_default"`
-				FrontFemale  any    `json:"front_female"`
+				FrontFemale  string    `json:"front_female"`
 	} `json:"dream_world"`
 	Home  					HomeSprite `json:"home"`
 	OfficialArtwork 	OfficialArtworkSprite `json:"official-artwork"`
@@ -208,7 +175,7 @@ type GenerationVersions struct {
 		}	`json:"black-white"`
 	} `json:"generation-v"`
 	GenerationVi struct {
-		OmegarubyAlphasapphire HomeSprite `json:"omegaruby-sapphire"`
+		OmegarubyAlphasapphire HomeSprite `json:"omegaruby-alphasapphire"`
 		XY HomeSprite		`json:"x-y"`
 	}	`json:"generation-vi"`
 	GenerationVii struct {
@@ -252,21 +219,21 @@ type PokemonInfo struct {
 	Name           string `json:"name"`
 	BaseExperience int    `json:"base_experience"`
 	Height         int    `json:"height"`
-	IsDefault      bool   `json:"is_default"`
-	Order          int    `json:"order"`
+	//IsDefault      bool   `json:"is_default"`
+	//Order          int    `json:"order"`
 	Weight         int    `json:"weight"`
-	Abilities			 []Abilities `json:"abilities"`
-	Forms					 []NamedAPIResponse `json:"forms"`
-	GameIndices		 []GameIndices			`json:"game_indices"`
-	HeldItems			 []HeldItem	`json:"held_items"`
-	LocationAreaEncounters string `json:"location_area_encounters"`
-	Moves					 []Moves			`json:"moves"`
-	Species 			 NamedAPIResponse `json:"species"`
-	Sprites				 []Sprites `json:"sprites"`
+	//Abilities			 []Abilities `json:"abilities"`
+	//Forms					 []NamedAPIResponse `json:"forms"`
+	//GameIndices		 []GameIndices			`json:"game_indices"`
+	//HeldItems			 []HeldItem	`json:"held_items"`
+	//LocationAreaEncounters string `json:"location_area_encounters"`
+	//Moves					 []Moves			`json:"moves"`
+	//Species 			 NamedAPIResponse `json:"species"`
+	//Sprites				 []Sprites `json:"sprites"`
 	Stats					 []Stats `json:"stats"`
 	Types					 []Types		 `json:"types"`
-	PastTypes			 []PastTypes	`json:"past_types"`
-	PastAbilities  []PastAbilities `json:"past_abilities"`
+	//PastTypes			 []PastTypes	`json:"past_types"`
+	//PastAbilities  []PastAbilities `json:"past_abilities"`
 }
 
 

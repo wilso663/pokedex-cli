@@ -22,6 +22,9 @@ func NewRepl()*Repl {
 	r.commands["map"] = MapForwardCommand{}
 	r.commands["mapb"] = MapBackCommand{}
 	r.commands["explore"] = ExploreArgCommand{}
+	r.commands["catch"] = CatchArgCommand{}
+	r.commands["inspect"] = InspectArgCommand{}
+	r.commands["pokedex"] = ShowPokedexCommand{}
 	r.commands["help"] = HelpCommand {}
 	r.commands["exit"] = ExitCommand {}
 	return r
@@ -70,7 +73,6 @@ func HandleCommand(r *Repl, cleaned_inputs []string) (string, error) {
 }
 
 func (r *Repl) Run() {
-	//fmt.Println("Enter text (press Ctrl+C to finish):")
 	scanner := bufio.NewScanner(os.Stdin)
 	
 	for  {
@@ -89,6 +91,5 @@ func (r *Repl) Run() {
 		} else {
 			fmt.Printf("%s", val);
 		}
-		//fmt.Println("Your command was:", input[0])
 	}
 }
